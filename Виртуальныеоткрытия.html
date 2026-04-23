@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Виртуальные открытия · Дарвинский заповедник</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Roboto, system-ui, sans-serif; background: #eaf4e4; color: #1e3a2e; line-height: 1.5; padding: 16px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 24px; }
+        .header h1 { font-size: 26px; color: #1e4a2e; margin-bottom: 6px; }
+        .header p { color: #3a5e4a; font-size: 16px; }
+        .map-card { background: #cde2d0; border-radius: 24px; padding: 20px; margin-bottom: 24px; border-left: 6px solid #2e6b4a; }
+        .map-title { font-weight: 700; font-size: 20px; margin-bottom: 12px; color: #1e3a2e; }
+        .route { display: flex; flex-direction: column; gap: 10px; }
+        .route-item { display: flex; align-items: center; gap: 12px; background: white; padding: 10px 16px; border-radius: 40px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .route-num { width: 36px; height: 36px; background: #2e6b4a; color: white; font-weight: bold; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .route-name { font-weight: 600; color: #1e3a2e; }
+        .cards { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        .card { background: white; border-radius: 24px; padding: 20px; box-shadow: 0 6px 14px rgba(0,20,0,0.06); border: 1px solid #bcd0b8; transition: transform 0.1s ease; }
+        .card h2 { font-size: 22px; color: #1e4a2e; margin-bottom: 10px; border-bottom: 2px solid #cde2d0; padding-bottom: 8px; }
+        .card p { margin-bottom: 12px; color: #2d4a37; }
+        .card .btn { display: inline-block; background: #eaf4e4; color: #1e4a2e; font-weight: 600; padding: 10px 18px; border-radius: 40px; text-decoration: none; border: 1.5px solid #2e6b4a; margin-top: 8px; transition: 0.2s; }
+        .card .btn:hover { background: #2e6b4a; color: white; }
+        .footer { margin-top: 32px; text-align: center; color: #3a6e4e; font-size: 14px; border-top: 1px dashed #a0bda0; padding-top: 20px; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .article-full { background: white; border-radius: 24px; padding: 24px; margin-top: 20px; box-shadow: 0 6px 14px rgba(0,20,0,0.04); }
+        .back-link { display: inline-block; margin-bottom: 16px; color: #2e6b4a; font-weight: 600; text-decoration: none; }
+        .tag { background: #d4e6d4; padding: 2px 12px; border-radius: 40px; font-size: 14px; color: #1e4a2e; }
+        @media (min-width: 600px) { .cards { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <!-- Главная страница -->
+    <div id="home">
+        <div class="header">
+            <h1>🌲  Виртуальные открытия</h1>
+            <p>Дарвинский заповедник · экотропа «Заповедный берег»</p>
+        </div>
+
+        <div class="map-card">
+            <div class="map-title">🗺️  Маршрут цифровой тропы</div>
+            <div class="route">
+                <div class="route-item"><span class="route-num">1</span><span class="route-name">Птичий остров</span><span class="tag">AR-определитель</span></div>
+                <div class="route-item"><span class="route-num">2</span><span class="route-name">Болото Туманов</span><span class="tag">аудиоландшафт</span></div>
+                <div class="route-item"><span class="route-num">3</span><span class="route-name">Сосновый бор</span><span class="tag">3D-модели</span></div>
+                <div class="route-item"><span class="route-num">4</span><span class="route-name">Древний пляж</span><span class="tag">AR-игра</span></div>
+            </div>
+<p style="margin-top: 16px; font-style: italic; color: #1e4a2e;">Отсканируйте QR‑коды на точках — и природа оживёт</p>
+        </div>
+
+        <div class="cards">
+            <div class="card"><h2>🪶  Птичий остров</h2><p>Колонии чаек, крачек, орлан-белохвост. AR‑определитель птиц.</p><a href="#birds" class="btn">Читать статью →</a></div>
+            <div class="card"><h2>🌫️  Болото Туманов</h2><p>Сфагнум, росянка, клюква. Атмосферные аудиозаписи.</p><a href="#swamp" class="btn">Читать статью →</a></div>
+            <div class="card"><h2>🌲  Сосновый бор</h2><p>Сон-трава, вереск, лишайники. 3D-модели редких растений.</p><a href="#bor" class="btn">Читать статью →</a></div>
+            <div class="card"><h2>🦴  Древний пляж</h2><p>Аммониты, белемниты, поиск окаменелостей в AR.</p><a href="#beach" class="btn">Читать статью →</a></div>
+        </div>
+        <div class="footer">© 2026 · Дарвинский заповедник · Проект «Виртуальные открытия»</div>
+    </div>
+<!-- Полные статьи (скрыты по умолчанию, показываются по якорю) -->
+    <div id="birds" class="article-full" style="display: none;">
+        <a href="#home" class="back-link" onclick="showHome()">← На главную</a>
+        <h2>🪶  Птичий остров — пернатое царство Рыбинского водохранилища</h2>
+        <p>Смотровая площадка «Птичий остров» расположена на берегу Рыбинского водохранилища и представляет собой уникальную точку наблюдения за жизнью птиц. Это место не случайно выбрано для цифровой тропы — именно здесь, на островах и мелководьях, формируются крупнейшие в регионе колонии водоплавающих и околоводных птиц.</p>
+        <p>Дарвинский заповедник, созданный в 1945 году, занимает территорию более 112 тысяч гектаров на стыке Вологодской, Ярославской и Тверской областей. Его главная особенность — расположение на полуострове, глубоко вдающемся в акваторию Рыбинского водохранилища. Именно здесь, на границе суши и воды, сформировались идеальные условия для гнездования десятков видов птиц.</p>
+        <p>Орнитологи выделяют несколько ключевых групп пернатых обитателей заповедника. Наиболее многочисленны чайковые — озёрная чайка, сизая чайка, речная крачка. Их колонии насчитывают тысячи особей и создают неповторимый звуковой фон в период гнездования. Утки представлены кряквой, чирком-свистунком, широконоской и красноголовым нырком. На пролёте можно наблюдать гусей — белолобого и гуменника.</p>
+        <p>Особую ценность представляют редкие виды, занесённые в Красную книгу. Среди них — скопа, рыболов, строящий огромные гнёзда на вершинах сухих деревьев, и орлан-белохвост, крупнейший пернатый хищник Европы, чей размах крыльев достигает двух с половиной метров. Встречается здесь и чёрный аист — скрытная птица, гнездящаяся в глухих лесных массивах.</p>
+        <p><em>Источники: официальный сайт Дарвинского заповедника, Красная книга Вологодской области, Атлас птиц Рыбинского водохранилища (ИБВВ РАН).</em></p>
+        <div class="nav-links"><a href="#swamp" class="btn" onclick="showArticle('swamp')">Следующая: Болото Туманов →</a></div>
+    </div>
+
+    <div id="swamp" class="article-full" style="display: none;">
+        <a href="#home" class="back-link" onclick="showHome()">← На главную</a>
+        <h2>🌫️  Болото Туманов — древняя экосистема под покровом мглы</h2>
+        <p>Точка маршрута «Болото Туманов» знакомит посетителей с уникальной экосистемой верховых болот. Своё романтичное название это место получило из-за частых туманов, которые окутывают заболоченный лес в утренние и вечерние часы, создавая мистическую атмосферу.</p>
+        <p>Болота Дарвинского заповедника — это не просто переувлажнённые участки суши, а сложнейшие природные образования, формировавшиеся тысячелетиями. Их возраст оценивается в 8–10 тысяч лет — они возникли после отступления последнего ледника, когда в понижениях рельефа началось накопление торфа.</p>
+        <p>Главный «строитель» болота — мох сфагнум. Это удивительное растение способно впитывать влагу в количестве, превышающем собственный вес в 20–30 раз. Отмирая, нижние части сфагнума не разлагаются полностью из-за недостатка кислорода, а превращаются в торф, накапливаясь со скоростью примерно один миллиметр в год.</p>
+        <p>Растительный мир верхового болота небогат видами, но каждый из них — пример выдающейся адаптации. Здесь царят клюква и морошка, багульник болотный, а также росянка круглолистная — хищное растение, компенсирующее нехватку азота ловлей мелких насекомых на липкие листья.</p>
+        <p><em>Источники: научные публикации Дарвинского заповедника, монография «Болотные экосистемы севера» (ИЛАН РАН).</em></p>
+        <div class="nav-links"><a href="#birds" class="btn" onclick="showArticle('birds')">← Птичий остров</a><a href="#bor" class="btn" onclick="showArticle('bor')">Сосновый бор →</a></div>
+    </div>
+
+    <div id="bor" class="article-full" style="display: none;">
+        <a href="#home" class="back-link" onclick="showHome()">← На главную</a>
+<h2>🌲  Сосновый бор — наследие ледниковой эпохи на песчаных дюнах</h2>
+        <p>Остановка «Сосновый бор» переносит посетителя в светлый, наполненный ароматом хвои лес. Это не обычный сосняк — он произрастает на древних песчаных дюнах, оставленных здесь отступающим ледником более десяти тысяч лет назад.</p>
+        <p>Песчаные почвы бедны питательными веществами и плохо удерживают влагу, поэтому здесь выживают только наиболее приспособленные виды. Главный обитатель — сосна обыкновенная, образующая высокие, стройные древостои.</p>
+        <p>Под пологом сосен формируется особый микроклимат. Здесь можно встретить редкие виды растений: прострел раскрытый (сон-трава), вереск обыкновенный, лишайники — уснея и кладония. Животный мир представлен белкой, лесной куницей, большим пёстрым дятлом и глухарём.</p>
+        <p>В рамках цифровой тропы разработаны детальные 3D-модели редких растений, которые можно рассмотреть со всех сторон.</p>
+        <p><em>Источники: Флора Дарвинского заповедника, Красная книга Вологодской области, определитель растений средней полосы России.</em></p>
+        <div class="nav-links"><a href="#swamp" class="btn" onclick="showArticle('swamp')">← Болото Туманов</a><a href="#beach" class="btn" onclick="showArticle('beach')">Древний пляж →</a></div>
+    </div>
+
+    <div id="beach" class="article-full" style="display: none;">
+        <a href="#home" class="back-link" onclick="showHome()">← На главную</a>
+        <h2>🦴  Древний пляж — каменная летопись Рыбинского водохранилища</h2>
+        <p>Завершающая точка маршрута «Древний пляж» приглашает посетителей прикоснуться к геологической истории региона. Здесь, на берегу Рыбинского водохранилища, волны размывают древние отложения, обнажая породы, возраст которых достигает 150–200 миллионов лет.</p>
+        <p>В юрский и меловой периоды на территории нынешнего Верхневолжья плескалось тёплое мелководное море. Его населяли аммониты, белемниты и множество других организмов, чьи остатки сохранились в осадочных породах.</p>
+        <p>Сегодня волны разрушают древние песчаники и глины, высвобождая окаменелости. После каждого шторма на пляже можно найти ростры белемнитов, отпечатки раковин аммонитов, а при особом везении — фрагменты костей морских рептилий.</p>
+        <p>AR-игра «Поиск окаменелостей» позволяет найти виртуальные образцы, распознать их и получить информацию о древних организмах. Важно помнить: изъятие образцов с территории заповедника запрещено.</p>
+        <p><em>Источники: Геология СССР. Том IV, палеонтологические коллекции Дарвинского заповедника, публикации Геологического института РАН.</em></p>
+        <div class="nav-links"><a href="#bor" class="btn" onclick="showArticle('bor')">← Сосновый бор</a></div>
+    </div>
+</div>
+
+<script>
+    function showHome() {
+        document.querySelectorAll('[id]').forEach(el => { if (el.id !== 'app' && el.id !== 'home') el.style.display = 'none'; });
+        document.getElementById('home').style.display = 'block';
+        window.location.hash = 'home';
+    }
+    function showArticle(id) {
+        document.getElementById('home').style.display = 'none';
+        document.getElementById('birds').style.display = 'none';
+        document.getElementById('swamp').style.display = 'none';
+        document.getElementById('bor').style.display = 'none';
+        document.getElementById('beach').style.display = 'none';
+        document.getElementById(id).style.display = 'block';
+        window.location.hash = id;
+    }
+    window.onload = function() {
+        let hash = window.location.hash.substring(1);
+        if (hash === 'birds' || hash === 'swamp' || hash === 'bor' || hash === 'beach') showArticle(hash);
+        else showHome();
+    };
+    window.onhashchange = function() {
+        let hash = window.location.hash.substring(1);
+        if (hash === 'birds' || hash === 'swamp' || hash === 'bor' || hash === 'beach') showArticle(hash);
+        else if (hash === 'home' || hash === '') showHome();
+    };
+// привязываем кнопки к показу
+    document.querySelectorAll('.card .btn, .nav-links .btn, .back-link').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            let href = this.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                e.preventDefault();
+                let id = href.substring(1);
+                if (id === 'home') showHome();
+                else showArticle(id);
+            }
+        });
+    });
+</script>
+</body>
+</html>
